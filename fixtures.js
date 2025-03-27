@@ -29,6 +29,6 @@ export const test = base.extend({
     },
 
     formPurchase: async ({ page }, use) => {
-        await use(new Cart(page));
+        await use(new FormPurchase(page));
     }
 })
