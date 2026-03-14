@@ -1,14 +1,12 @@
-import { expect } from '@playwright/test'
-
 export default class FormPurchase {
     constructor(page) {
         this.page = page;
-        this.nameInput = this.page.getByRole('textbox', { name: 'Total: Name:' })
-        this.countryInput = this.page.getByRole('textbox', { name: 'Total: Country:' })
-        this.cityInput = this.page.getByRole('textbox', { name: 'City:' }).click();
-        this.creditCardInput = this.page.getByRole('textbox', { name: 'Credit card:' }).click();
-        this.monthInput = this.page.getByRole('textbox', { name: 'Month:' }).click();
-        this.yearInput = this.page.getByRole('textbox', { name: 'Year:' }).click();
+        this.nameInput = this.page.locator('#name');
+        this.countryInput = this.page.locator('#country');
+        this.cityInput = this.page.locator('#city');
+        this.creditCardInput = this.page.locator('#card');
+        this.monthInput = this.page.locator('#month');
+        this.yearInput = this.page.locator('#year');
         this.purchaseButton = this.page.getByRole('button', { name: 'Purchase' });
     }
 
