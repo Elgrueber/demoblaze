@@ -1,8 +1,14 @@
 import { expect } from '@playwright/test';
 import { test } from '../fixtures';
 
-test('has title', async ({ page, homePage, productPage, itemPage, header, cart, formPurchase }) => {
-  await page.goto('https://demoblaze.com/');
+test('user can complete purchase using page objects', async ({ page, homePage, productPage, itemPage, header, cart, formPurchase }) => {
+  page.on('dialog', async (dialog) => {
+    await dialog.accept();
+  });
+
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /Welcome/i })).toBeVisible();
+
   await homePage.clickLaptopButton();
   await productPage.clickLaptopItem();
   await itemPage.clickAddToCart();
@@ -11,18 +17,21 @@ test('has title', async ({ page, homePage, productPage, itemPage, header, cart, 
   await productPage.clickMonitorItem();
   await itemPage.clickAddToCart();
 
-  //expect 
-  //here I would expect that exactly both ordered items are in the bag. 
-
   await header.clickCartLink();
-  await cart.clickplaceOrder();
+  await expect(page.getByRole('cell', { name: 'MacBook air' })).toBeVisible();
+  await expect(page.getByRole('cell', { name: 'Apple monitor 24' })).toBeVisible();
 
- //here need to put smth as waiting - like waiting of the title of the page. The page doesn't have enough time to upload
+  await cart.clickplaceOrder();
+  await expect(page.getByRole('heading', { name: 'Place order' })).toBeVisible();
 
   await formPurchase.fillNameInput('Elena');
-  await formPurchase.fillNameInput('USA');
-  await formPurchase.fillNameInput('Miami');
-  await formPurchase.fillNameInput('1234123412341234');
-  await formPurchase.fillNameInput('03');
-  await formPurchase.fillNameInput('2025');
+  await formPurchase.fillCountryInput('USA');
+  await formPurchase.fillCityInput('Miami');
+  await formPurchase.fillCreditCardInput('1234123412341234');
+  await formPurchase.fillMonthInput('03');
+  await formPurchase.fillYearInput('2025');
+  await formPurchase.clickPurchaseButton();
+
+  await expect(page.getByRole('heading', { name: 'Thank you for your purchase!' })).toBeVisible();
+  await page.getByRole('button', { name: 'OK' }).click();
 });
